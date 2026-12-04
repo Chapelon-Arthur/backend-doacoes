@@ -1,4 +1,4 @@
-⚙️ Nome do Projeto - Backend API
+⚙️ Doações - Backend API
 
 > Breve descrição sobre o objetivo da API, regras de negócio principais e qual aplicação ela atende.
 
