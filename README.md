@@ -6,7 +6,7 @@ Tecnologia utilizadas no projeto principal
 
 Node.js 24 TypeScript 5.9 Express 5.3 PostgreSQL 18 Prisma 7.10 OpenAPI 3.1 e Swagger UI 5.0 (documentação da API) Next.js e React (site externo)
 
-Estrutura de Pastas
+📁 Arquitetura e Estrutura de Pastas
 
 Visão geral de como o código está organizado:
 
