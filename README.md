@@ -1,30 +1,128 @@
-🗄️ Nome do Banco de Dados / Repositório DBUma breve descrição sobre o propósito deste banco de dados, qual sistema ou domínio de negócio ele suporta e suas principais características (relacional, NoSQL, data warehouse, etc.).📋 ÍndiceSobre o Banco de DadosTecnologias e SGBDModelagem e Arquitetura (DER)Estrutura de PastasDicionário de Dados (Principais Tabelas)Pré-requisitosInstalação e ExecuçãoMigrations e SeedsBackup e RestoreBoas Práticas e ConvençõesContribuiçãoLicença💡 Sobre o Banco de DadosDetalhe aqui o escopo e a finalidade da base de dados. Por exemplo:Armazenamento transacional (OLTP) para o sistema de e-commerce.Controle de integridade referencial, histórico de auditoria e logs de transações.Suporte a consultas analíticas e relatórios gerenciais.🛠 Tecnologias e SGBDSGBD: [Ex: PostgreSQL 16 / MySQL 8.0 / SQL Server / MongoDB]Ferramenta de Migrations: [Ex: Flyway / Liquibase / Prisma / Knex / Alembic]Modelagem: [Ex: dbdiagram.io / DBeaver / MySQL Workbench / pgModeler]Containerização: [Ex: Docker / Docker Compose]📐 Modelagem e Arquitetura (DER)Abaixo está o Diagrama Entidade-Relacionamento (DER) atualizado do banco de dados:💡 Dica: Substitua o link abaixo pela imagem exportada do seu diagrama ou por um link do dbdiagram.io.Principais RelacionamentosUsuários (users) 1:N Pedidos (orders): Um usuário pode realizar vários pedidos.Pedidos (orders) N:N Produtos (products): Relacionamento resolvido através da tabela associativa order_items.📁 Estrutura de PastasOrganização dos scripts SQL, migrations e documentação:├── docs/
-│   ├── diagrams/           # Imagens e arquivos fonte do DER (.png, .dbml)
-│   └── data-dictionary.md  # Documentação detalhada de todas as colunas
-├── migrations/             # Scripts versionados de alteração de schema (DDL)
-│   ├── V1__create_users_table.sql
-│   ├── V2__create_products_table.sql
-│   └── V3__create_orders_table.sql
-├── seeds/                  # Scripts de carga inicial e dados de teste (DML)
-│   ├── 01_seed_roles.sql
-│   └── 02_seed_admin_user.sql
-├── procedures_triggers/    # Stored Procedures, Functions, Views e Triggers
-├── scripts/                # Scripts utilitários (backup, limpeza, auditoria)
-├── .env.example            # Exemplo de variáveis de conexão
-└── docker-compose.yml      # Configuração do container do banco de dados
-📖 Dicionário de Dados (Principais Tabelas)Resumo das principais entidades do sistema:Tabela: usersArmazena os dados cadastrais e de autenticação dos usuários.ColunaTipoRestriçõesDescriçãoidUUIDPK, NOT NULLIdentificador único do usuárionameVARCHAR(150)NOT NULLNome completo do usuárioemailVARCHAR(255)UNIQUE, NOT NULLE-mail de acesso (indexado)password_hashTEXTNOT NULLHash da senha criptografadais_activeBOOLEANDEFAULT TRUEIndica se o cadastro está ativocreated_atTIMESTAMPDEFAULT NOW()Data e hora de criação do registroupdated_atTIMESTAMPNULLData e hora da última atualizaçãoTabela: productsCatálogo de produtos disponíveis na plataforma.ColunaTipoRestriçõesDescriçãoidSERIALPK, NOT NULLIdentificador sequencial do produtoskuVARCHAR(50)UNIQUE, NOT NULLCódigo único de controle de estoquepriceDECIMAL(10,2)NOT NULL, CHECK >= 0Preço unitário do produtostock_quantityINTEGERNOT NULL, DEFAULT 0Quantidade disponível em estoque⚙️ Pré-requisitosDocker e Docker Compose instalados (recomendado).Cliente SQL de sua preferência (DBeaver, pgAdmin, DataGrip, etc.).Ferramenta de migration instalada (caso rode fora do container).🚀 Instalação e ExecuçãoClone o repositório:git clone https://github.com/seu-usuario/nome-do-repositorio-db.git
-cd nome-do-repositorio-db
-Configure as variáveis de ambiente:cp .env.example .env
-Suba o container do banco de dados:docker-compose up -d
-String de Conexão Local:postgresql://usuario:senha@localhost:5432/nome_do_banco
-🔄 Migrations e SeedsExecutando Migrations (Atualização de Schema)Para aplicar todas as alterações estruturais pendentes no banco de dados:# Exemplo usando Flyway
-flyway -configFiles=flyway.conf migrate
+Markdown
+# 🗄️ Nome do Projeto - Banco de Dados
 
-# Ou exemplo rodando scripts SQL diretamente via psql
-psql -U usuario -d nome_do_banco -f ./migrations/V1__create_users_table.sql
-Executando Seeds (Carga Inicial)Para popular o banco com dados iniciais essenciais ou dados fictícios para desenvolvimento:psql -U usuario -d nome_do_banco -f ./seeds/01_seed_roles.sql
-💾 Backup e RestoreComandos úteis para gerar cópias de segurança e restaurar a base:Gerar Backup (pg_dump)docker exec -t nome_do_container pg_dump -U usuario -F c -b -v -f /tmp/backup.dump nome_do_banco
-docker cp nome_do_container:/tmp/backup.dump ./backup_$(date +%Y%m%d).dump
-Restaurar Backup (pg_restore)docker cp ./backup.dump nome_do_container:/tmp/backup.dump
-docker exec -t nome_do_container pg_restore -U usuario -d nome_do_banco -v /tmp/backup.dump
-📏 Boas Práticas e ConvençõesPara manter a consistência do banco de dados, siga estas regras ao propor alterações:Nomenclatura: Utilize snake_case em inglês para nomes de tabelas (no plural, ex: order_items), colunas, índices e constraints.Chaves: Primary Keys devem se chamar id. Foreign Keys devem seguir o padrão <tabela_singular>_id (ex: user_id).Imutabilidade de Migrations: Nunca edite uma migration que já foi aplicada em produção; crie sempre uma nova versão (V4__...).Índices: Crie índices explícitos para colunas frequentemente utilizadas em cláusulas WHERE, JOIN e ORDER BY.🤝 ContribuiçãoCrie uma branch para sua alteração (git checkout -b feat/nova-tabela-pagamentos).Adicione o script de migration seguindo o versionamento sequencial.Atualize o diagrama (DER) e o dicionário de dados na pasta docs/.Abra um Pull Request descrevendo o impacto da alteração.📝 LicençaEste projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.Mantido pela equipe de Engenharia de Dados / Backend 🗄️
+> Breve descrição sobre o propósito deste banco de dados e qual sistema/aplicação ele atende.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **SGBD:** PostgreSQL 16 (ou MySQL, SQL Server, MongoDB, etc.)
+* **Ferramenta de Migrations:** Flyway / Liquibase / Prisma / Knex / Alembic
+* **Modelagem:** dbdiagram.io / DBeaver / pgAdmin / MySQL Workbench
+* **Containerização:** Docker & Docker Compose
+
+---
+
+## 📐 Arquitetura e Modelagem (DER)
+
+Abaixo está o Diagrama Entidade-Relacionamento (DER) da base de dados:
+
+![Diagrama Entidade-Relacionamento](./docs/der-diagrama.png)
+
+> *Dica: Caso utilize o [dbdiagram.io](https://dbdiagram.io/), você pode manter o arquivo `.dbml` versionado na pasta `/docs`.*
+
+---
+
+## 📖 Dicionário de Dados
+
+### Tabela: `usuarios`
+Armazena os dados cadastrais e de autenticação dos usuários do sistema.
+
+| Coluna | Tipo | Nulo | Padrão | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `UUID` | Não | `gen_random_uuid()` | Chave primária (PK). |
+| `nome` | `VARCHAR(150)` | Não | - | Nome completo do usuário. |
+| `email` | `VARCHAR(255)` | Não | - | E-mail único para login (`UNIQUE`). |
+| `senha_hash` | `VARCHAR(255)` | Não | - | Senha criptografada (bcrypt/argon2). |
+| `ativo` | `BOOLEAN` | Não | `true` | Indica se o usuário está ativo. |
+| `criado_em` | `TIMESTAMP` | Não | `NOW()` | Data e hora de criação do registro. |
+| `atualizado_em` | `TIMESTAMP` | Não | `NOW()` | Data e hora da última atualização. |
+
+---
+
+### Tabela: `pedidos`
+Registra os pedidos realizados pelos usuários.
+
+| Coluna | Tipo | Nulo | Padrão | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `SERIAL` | Não | Auto | Chave primária (PK). |
+| `usuario_id` | `UUID` | Não | - | Chave estrangeira (FK) referenciando `usuarios(id)`. |
+| `valor_total` | `DECIMAL(10,2)`| Não | `0.00` | Valor total do pedido. |
+| `status` | `VARCHAR(30)` | Não | `'PENDENTE'` | Status (`PENDENTE`, `PAGO`, `CANCELADO`). |
+| `criado_em` | `TIMESTAMP` | Não | `NOW()` | Data e hora do pedido. |
+
+---
+
+## 🚀 Como Executar Localmente
+
+### Pré-requisitos
+* Docker e Docker Compose instalados
+* Cliente SQL (DBeaver, Beekeeper Studio, pgAdmin ou CLI)
+
+### 1. Subindo o container do banco
+```bash
+docker-compose up -d
+2. Variáveis de Ambiente
+Crie um arquivo .env na raiz do projeto baseado no .env.example:
+
+Snippet de código
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=nome_do_banco
+DB_USER=postgres
+DB_PASSWORD=senha_segura
+🔄 Migrations e Seeds
+Executar Migrations
+Para criar ou atualizar a estrutura das tabelas até a versão mais recente:
+
+Bash
+# Exemplo com Prisma / Knex / Flyway
+npm run migrate:latest
+Reverter última Migration
+Bash
+npm run migrate:rollback
+Popular Banco (Seeds)
+Para inserir dados iniciais de teste/desenvolvimento:
+
+Bash
+npm run seed:run
+💾 Backup e Restore
+Gerar Backup (Dump)
+Bash
+pg_dump -h localhost -U postgres -d nome_do_banco -F c -f backup_$(date +%Y%m%d).dump
+Restaurar Backup
+Bash
+pg_restore -h localhost -U postgres -d nome_do_banco -v backup_20260101.dump
+📏 Convenções e Boas Práticas
+Nomenclatura: Utilizar snake_case para nomes de tabelas, colunas, índices e constraints.
+
+Tabelas: Sempre no plural (ex: usuarios, itens_pedido).
+
+Chaves:
+
+Chaves Primárias: id
+
+Chaves Estrangeiras: <tabela_singular>_id (ex: usuario_id)
+
+Índices: idx_<tabela>_<coluna>
+
+Exclusão Lógica (Soft Delete): Utilizar a coluna deletado_em (TIMESTAMP NULL) em tabelas críticas em vez de DELETE físico.
+
+Versionamento: Nunca altere uma migration já aplicada em produção; crie uma nova migration corretiva.
+
+📂 Estrutura de Pastas
+Plaintext
+├── docs/
+│   ├── der-diagrama.png
+│   └── schema.dbml
+├── migrations/
+│   ├── 001_create_usuarios.sql
+│   └── 002_create_pedidos.sql
+├── seeds/
+│   └── 001_seed_usuarios.sql
+├── docker-compose.yml
+├── .env.example
+└── README.md
+
+Basta clicar no botão de copiar no canto superior direito do bloco acima e colar no seu `READ
